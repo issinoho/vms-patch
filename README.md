@@ -9,7 +9,7 @@
 ![OpenVMS](https://img.shields.io/badge/OpenVMS-IA64%20%7C%20x86--64%20%7C%20Alpha-blue)
 [![License](https://img.shields.io/github/license/issinoho/vms-patch)](COPYING)
 
-[GNU patch](https://www.gnu.org/software/patch/) (**2.8**), which applies a diff to the original
+[GNU patch](https://www.gnu.org/software/patch/) (**2.8.1**), which applies a diff to the original
 files, built natively for OpenVMS on **IA64**, **x86-64** and **Alpha**, following patch's own releases.
 [GNU diffutils for OpenVMS](https://github.com/issinoho/vms-diffutils) makes the diffs. It belongs
 to the same family as [GNU grep](https://github.com/issinoho/vms-grep),
@@ -30,27 +30,37 @@ compile and link test sent to VSI C on the node, and MMS builds the result.
 
 ## Status
 
-**Released: [v2.8-vms1](https://github.com/issinoho/vms-patch/releases/tag/v2.8-vms1).**
+**Released: [v2.8.1-vms1](https://github.com/issinoho/vms-patch/releases/tag/v2.8.1-vms1)**
+(x86-64 and Alpha). The IA64 node was unavailable, so IA64 stays on
+[v2.8-vms1](https://github.com/issinoho/vms-patch/releases/tag/v2.8-vms1).
 
-| | IA64 (OpenVMS V8.4-2L3, VSI C 7.4) | x86-64 (OpenVMS E9.2-4, VSI C 7.7) |
-|---|---|---|
-| VSI C configure answers (identical on both) | yes | yes |
-| Builds | yes | yes |
-| Smoke test: unified and context diffs, `-R`, `-b` backups, `--dry-run`, a failing hunk (error status and `.rej`), `-p1` into a subdirectory, a missing patch file | 8/8 | 8/8 |
-| Kit install, smoke test on the installed image, remove | clean | clean |
-| PCSI kit (`PATCH`, `V2.8-0E1`) | `ISSINOHO-I64VMS-PATCH-V0208-0E1-1.PCSI` | `ISSINOHO-X86VMS-PATCH-V0208-0E1-1.PCSI` |
+> **Security:** use 2.8.1-vms1 for diffs you did not write. A diff could make 2.8 (vms1 and vms2) write
+> outside the current directory: by reverse-applying a deletion (CVE-2026-115207, fixed
+> upstream in 2.8.1), and on OpenVMS also through names in VMS syntax or starting with a logical
+> name (patch 0011). **The IA64 kit (2.8) has no fix yet**: with it, read the file names in a
+> diff before applying it. 2.8-vms1 also left the result of patching a file with no
+> extension (`Makefile`) under the temporary file's name; 2.8.1-vms1 fixes that.
 
-**Alpha (v2.8-vms2, a dedicated Alpha release; IA64 and x86-64 stay on vms1):** built on
-OpenVMS Alpha V8.4-2L2 with VSI C V7.4-002 (86 `%CC-I-QUESTCOMPARE` and 2 `QUESTCOMPARE1`
-informational messages; 8 `%CC-W-UNSUPCONVSPEC` warnings: the compiler says the C RTL does not
-fully support `%td`, which patch uses for line numbers in hunk headers, and a probe and a failing
-normal-diff hunk printed them correctly; one `%CC-W-INTOVERFL` in gnulib's date parser, a
-constant in an overflow check, whose results a probe checked at the limits); DCL smoke test 8/8;
-kit `ISSINOHO-AXPVMS-PATCH-V0208-0E2-1.PCSI`. The Alpha shares the IA64-derived `config.h`,
-checked by compiling, linking and preprocessing all 376 test programs of the IA64 configure run
-on the node (same verdict for every one) plus a run-time probe; see
-`overlay/vms/config/vms-manual.site`. patch's own test suite needs GNV, which the Alpha node
-does not have, so only the smoke test runs there.
+| | x86-64 (OpenVMS E9.2-4, VSI C 7.7) | Alpha (OpenVMS V8.4-2L2, VSI C V7.4-002) | IA64 (2.8-vms1) |
+|---|---|---|---|
+| VSI C configure answers | yes | shared with x86-64 | 2.8 only |
+| Builds | yes | yes | 2.8 |
+| Smoke test | 17/17 | 17/17 | 8/8 (2.8's test) |
+| Kit install, smoke test on the installed image, remove | clean | clean | clean |
+| PCSI kit (`PATCH`, `V2.8-1E1`; IA64 `V2.8-0E1`) | `ISSINOHO-X86VMS-PATCH-V0208-1E1-1.PCSI` | `ISSINOHO-AXPVMS-PATCH-V0208-1E1-1.PCSI` | `ISSINOHO-I64VMS-PATCH-V0208-0E1-1.PCSI` |
+
+The smoke test covers unified and context diffs, `-R`, `-b` backups, `--dry-run`, a failing
+hunk (error status and `.rej`), `-p1` into a subdirectory, a missing patch file, six names
+that try to leave the directory (all six, and the two below, fail with 2.8 on x86-64), a VMS
+file name on the command line, and patching and creating a file with no extension. A separate
+98-case probe of file names gave the same result on both nodes: none written in a diff got out.
+patch's own test suite (GNV) was not run.
+
+Both compilers give 88 `%CC-I-QUESTCOMPARE` and 2 `QUESTCOMPARE1` informational messages, 8
+`%CC-W-UNSUPCONVSPEC` warnings (`%td`, which patch uses for line numbers in hunk headers) and
+one `%CC-W-INTOVERFL` (a constant in gnulib's date parser). For 2.8 a probe on the Alpha showed
+the last two kinds to be harmless. The Alpha shares the x86-64 `config.h`; see
+`overlay/vms/config/vms-manual.site` for what was and was not checked there.
 
 **Requirements:** OpenVMS IA64, x86-64 or Alpha with VSI C and MMS (tested on IA64 V8.4-2L3
 with VSI C 7.4, x86-64 E9.2-4 with VSI C 7.7, and Alpha V8.4-2L2 with VSI C V7.4-002). On the
@@ -65,7 +75,7 @@ the release's `SHA256SUMS`. A kit downloaded through a non-VMS system loses its 
 format, so restore that first, then install it:
 
 ```
-$ SET FILE/ATTRIBUTE=(RFM:FIX,LRL:8192,MRS:8192,RAT:NONE) ISSINOHO-*-PATCH-V0208-0E1-1.PCSI
+$ SET FILE/ATTRIBUTE=(RFM:FIX,LRL:8192,MRS:8192,RAT:NONE) ISSINOHO-*-PATCH-V0208-1E1-1.PCSI
 $ PRODUCT INSTALL PATCH /PRODUCER=ISSINOHO /SOURCE=dev:[dir]
 $ @PATCH$ROOT:[000000]PATCH$SETUP.COM
 $ patch "-p1" "-i" fix.diff
@@ -81,6 +91,11 @@ and `SYS$STARTUP:PATCH$STARTUP.COM`, which defines `PATCH$ROOT` (add it to
 - **File names** in a diff are Unix-style and relative to the current directory:
   `src/main.c` is `[.SRC]MAIN.C`. Backups (`-b`) and rejects keep patch's Unix names,
   `main.c.orig` and `main.c.rej`, which need an ODS-5 disk.
+- **Refused names.** A name in a diff that could lead out of the current directory is ignored
+  ("Ignoring potentially dangerous file name"): absolute names, `..`, and on VMS a first
+  component in VMS syntax (`[.sub]x.c`, `DEV:x`) or that is a logical name (`src/main.c` where
+  `SRC` is defined). Name the file on the command line to patch it anyway. A symbolic link
+  already in the tree is followed (patch 0009 turns off upstream's check for that).
 - **Exit status.** Under DCL failed hunks (exit code 1) and trouble (2) are errors, so
   `ON ERROR` and `IF .NOT. $STATUS` work. Under a GNV shell, `$?` is the exit code as on
   Unix.
@@ -104,6 +119,8 @@ and `SYS$STARTUP:PATCH$STARTUP.COM`, which defines `PATCH$ROOT` (add it to
 | 0007 | `src/common.h`: `readonly` is a VSI C keyword; rename the identifier. |
 | 0008 | `lib/open.c`: open a directory through gnulib's fallback. |
 | 0009 | `src/patch.c`: plain file names (the `openat()` emulation failed to set the output file's mode; absolute names and `..` are still refused); the program name `patch` in messages. |
+| 0010 | `lib/renameatu.c`: include `<string.h>` where there is no `renameat()` (2.8.1's gnulib calls `strlen`). |
+| 0011 | `src/pch.c`: refuse names in VMS syntax or starting with a logical name (`vms/vms_name.c`). |
 
 0001-0005 are the gnulib fixes of the m4, sed and Bison ports; 0008 is vms-grep's.
 
@@ -115,11 +132,11 @@ Set up `tools/nodes.conf` as described in
 ```sh
 git clone https://github.com/issinoho/vms-patch.git
 cd vms-patch
-tools/vms_configure.sh ia64 # VSI C configure run, about an hour (once per release; the Alpha reuses the IA64 answers)
+tools/vms_configure.sh x86  # VSI C configure run, about an hour (once per release; the Alpha reuses the answers)
 tools/prepare.sh            # fetch + verify, patch, configure with the VSI C answers, MMS lists
-tools/build.sh ia64         # upload, then @[.VMS]BUILD on the node (MMS); ia64, x86 or alpha (batch job)
-tools/test.sh ia64          # smoke test
-tools/kit.sh ia64           # PCSI kit -> out/kits/
+tools/build.sh x86          # upload, then @[.VMS]BUILD on the node (MMS); ia64, x86 or alpha (batch job)
+tools/test.sh x86           # smoke test
+tools/kit.sh x86            # PCSI kit -> out/kits/
 ```
 
 ## Roadmap

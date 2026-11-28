@@ -35,6 +35,14 @@ file covers the rules and the pitfalls.
   copies it to `lib/config.h`. gnulib's `parse-datetime.y` is built from its shipped `.c`.
   `descrip.mms` defines `ENABLE_MERGE` (automake adds it with merge.c).
 - **`readonly` is a VSI C keyword** (patch 0007); `__align` too (patch 0003).
+- **Names in a diff** (patch 0011, `overlay/vms/vms_name.c`): `name_is_valid()` also refuses
+  names that escape on VMS (VMS syntax or a logical name as the first component; the CRTL takes
+  the rest literally). Smoke cases 9-14. After a change to name handling, check that an ordinary
+  create still works before trusting "refused" results.
+- **`DECC$RENAME_NO_INHERIT`** is set in `vms_crtl_init.c`: without it `rename()` to a name with
+  no type takes the temporary's (`Makefile` became `Makefile.oXXXXXX`, with success status).
+- **Configure answers** are x86's since 2.8.1 (`PRIMARY_NODE`, prepare.sh); `configure-ia64.cache`
+  is 2.8's, so run `vms_configure.sh ia64` before building there.
 - **Plain file names on VMS** (patch 0009, `unsafe = true`): safe.c's `openat()` walk over
   gnulib's emulation failed (ENOENT setting the output file's mode). `name_is_valid()` still
   refuses absolute names and `..`.
@@ -48,8 +56,8 @@ file covers the rules and the pitfalls.
   to the work directory). `vms.sh` is vms-grep's (it retries a command that never started).
 - DCL: compare architecture names with `.EQS.`, never `.EQ.` (integer compare: every name
   equals every other). `build.com` upper-cases `F$GETSYI("ARCH_NAME")` and accepts ALPHA.
-- The AXPVMS kit has its own README (`README_AXPVMS.VMS`). Patch level 2 is the Alpha kit;
-  the x86-64 and IA64 kits stay on 1.
+- The AXPVMS kit has its own README (`README_AXPVMS.VMS`). One patch level for all
+  architectures since 2.8.1 (2.8-vms1 was x86-64 and IA64, 2.8-vms2 Alpha).
 - Alpha has no GNV and no Perl: smoke test only (patch's upstream suite needs GNV). The
   smoke test needs no other tool (its diffs are written out in the procedure).
 - Configuration: the Alpha uses the shared IA64-derived `config.h`, justified by replaying
