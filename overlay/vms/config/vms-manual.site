@@ -31,6 +31,11 @@ ac_cv_type_struct_sched_param=yes
 # with tolower() like any C library.
 gl_cv_func_strcasecmp_works=yes
 
+# 2.8.1: config.h comes from the x86-64 answers (configure-x86.cache); the IA64 node was
+# unavailable.  For 2.8 the two caches were identical.  The replay described below was done
+# for 2.8 and was not repeated: no answer it checked changed, apart from
+# gl_cv_func_chown_ctime_works ("guessing no" to yes).  2.8.1's new answers are checked on
+# the Alpha by the build (no undefined symbols) and the smoke test only.
 # OpenVMS Alpha (V8.4-2L2, VSI C V7.4-002): the staged config.h, generated from the IA64
 # answers (configure-ia64.cache), is shared by all three architectures.  No full configure
 # was run on the Alpha.  Instead every test program that the IA64 configure run sent to

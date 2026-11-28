@@ -8,3 +8,5 @@
 0007-readonly-keyword-vms.patch
 0008-open-directory-enoent-vms.patch
 0009-patch-vms-plain-names.patch
+0010-renameatu-string-h.patch
+0011-names-vms-syntax-logicals.patch

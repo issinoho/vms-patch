@@ -35,6 +35,9 @@ static const struct feature features[] = {
   { "DECC$UNIX_PATH_BEFORE_LOGNAME", 1 },
   /* Allow other processes to read files grep has open.  */
   { "DECC$FILE_SHARING", 1 },
+  /* rename() to a name without a type must not take the old name's type:
+     patch renames its temporary file to "Makefile".  */
+  { "DECC$RENAME_NO_INHERIT", 1 },
 };
 
 static void

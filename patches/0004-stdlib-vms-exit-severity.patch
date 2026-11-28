@@ -7,9 +7,9 @@ wrapper, redefine exit() to call vms_exit() (vms/vms_exit.c), which gives
 an error-severity status under DCL and the POSIX status under a GNV shell.
 (As in vms-wget.)
 
---- a/lib/stdlib.in.h	2026-10-05 02:52:10.820568767 +0100
-+++ b/lib/stdlib.in.h	2026-10-05 02:52:10.825405689 +0100
-@@ -1999,6 +1999,18 @@
+--- a/lib/stdlib.in.h	2026-11-26 20:45:02.032189304 +0000
++++ b/lib/stdlib.in.h	2026-11-26 20:45:02.040288992 +0000
+@@ -1972,6 +1972,18 @@
  #endif
  
  
@@ -27,4 +27,4 @@ an error-severity status under DCL and the POSIX status under a GNV shell.
 +
  _GL_INLINE_HEADER_END
  
- #endif /* _@GUARD_PREFIX@_STDLIB_H */
+ 

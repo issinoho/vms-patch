@@ -1,0 +1,18 @@
+Subject: lib/renameatu.c: include <string.h> without renameat() too
+
+2.8.1's gnulib calls strlen() where rename() mishandles trailing slashes
+(RENAME_TRAILING_SLASH_*_BUG), but includes <string.h> only inside
+"#if HAVE_RENAMEAT".  OpenVMS has no renameat(): VSI C rejects the undeclared
+strlen (ERRORS=IMPLICITFUNC), no object is made, and PATCH.EXE links with
+renameatu undefined and fails on the first file it writes.
+
+--- a/lib/renameatu.c	2026-11-28 20:52:12.823538017 +0000
++++ b/lib/renameatu.c	2026-11-28 20:52:12.825682669 +0000
+@@ -23,6 +23,7 @@
+ 
+ #include <errno.h>
+ #include <stdio.h>
++#include <string.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ 

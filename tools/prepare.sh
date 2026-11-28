@@ -22,7 +22,9 @@ cfgdir=$top/overlay/vms/config
 snapshot=$top/snapshot
 # Configuration answers come from this node's VSI C run; both architectures
 # share one CRTL feature set (see docs/vms-environment.md).
-PRIMARY_NODE=${PRIMARY_NODE:-ia64}
+# 2.8.1: the answers are from x86; configure-ia64.cache is still 2.8's (the IA64
+# node was unavailable) and lacks the new gnulib's answers (stdbit.h fails).
+PRIMARY_NODE=${PRIMARY_NODE:-x86}
 PRIMARY_TRIPLET=ia64-hp-openvms
 
 step() { echo "prepare: $*"; }

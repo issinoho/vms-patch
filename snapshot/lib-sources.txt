@@ -4,7 +4,6 @@ at-func2.c
 backupfile.c
 backup-find.c
 basename-lgpl.c
-bitrotate.c
 c32isprint.c
 calloc.c
 canonicalize-lgpl.c
@@ -17,8 +16,6 @@ close.c
 closedir.c
 closeout.c
 close-stream.c
-c-strcasecmp.c
-c-strncasecmp.c
 dirfd.c
 dirname-lgpl.c
 dup2.c
@@ -36,6 +33,7 @@ fdopendir.c
 filenamecat-lgpl.c
 fpending.c
 free.c
+fseterr.c
 fstatat.c
 fstat.c
 futimens.c
@@ -49,7 +47,10 @@ gettime.c
 group-member.c
 hard-locale.c
 hash.c
+hashcode-string1.c
 ialloc.c
+issymlinkat.c
+issymlink.c
 lchmod.c
 lchown.c
 localcharset.c
@@ -63,10 +64,12 @@ mbrtoc32.c
 mbrtowc.c
 mbszero.c
 memchr.c
+memeq.c
 memrchr.c
 mkdirat.c
 mkdir.c
 mktime.c
+next-prime.c
 openat.c
 openat-die.c
 openat-proc.c
@@ -93,11 +96,15 @@ setlocale_null.c
 setlocale_null-unlocked.c
 stat.c
 stat-time.c
+stdc_rotate_left.c
+stdc_rotate_right.c
 stdlib.c
 stdopen.c
+streq.c
 strerror.c
 strerror-override.c
 stripslash.c
+strnul.c
 symlinkat.c
 symlink.c
 tempname.c

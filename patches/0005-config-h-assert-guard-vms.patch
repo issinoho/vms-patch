@@ -8,12 +8,12 @@ nothing and every use of assert failed to compile.  Undefine the guard too.
 The text comes from gnulib's m4/assert_h.m4, where the same change
 belongs upstream.  (As in vms-wget.)
 
---- a/config.hin	2026-10-05 02:56:39.326623523 +0100
-+++ b/config.hin	2026-10-05 02:56:39.343369382 +0100
-@@ -2692,6 +2692,9 @@
-  #ifdef __sgi
-   #undef/**/__ASSERT_H__
-  #endif
+--- a/config.hin	2026-11-26 20:44:24.657537470 +0000
++++ b/config.hin	2026-11-26 20:44:24.745897793 +0000
+@@ -2852,6 +2852,9 @@
+              && __GNUG__ < 6 && __clang_major__ < 6)))
+  #include <assert.h>
+  #undef/**/assert
 + #ifdef __VMS
 +  #undef/**/__ASSERT_LOADED
 + #endif

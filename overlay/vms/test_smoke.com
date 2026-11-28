@@ -160,6 +160,118 @@ $ sev = $severity
 $ name = "missing patch file gives an error status"
 $ gosub check_failure
 $!
+$! 9.-14. names in a diff that lead out of the current directory are refused
+$! (9: CVE-2026-115207, reverse-applying a deletion; the others are OpenVMS's
+$! own ways out).  OUTER is the directory above, SMKLOG and SMKFILE logical
+$! names for it and for a file in it.
+$ inner = f$environment("DEFAULT")
+$ outer = f$parse("[-]",,,"DEVICE") + f$parse("[-]",,,"DIRECTORY")
+$ define/process/nolog SMKLOG 'outer'
+$ define/process/nolog SMKFILE 'outer'smkesc.txt
+$ create esc9.diff
+--- ../smkesc.txt
++++ ../smkesc.txt
+@@ -1 +0,0 @@
+-data
+$ create esc10.diff
+--- /dev/null
++++ [-]smkesc.txt
+@@ -0,0 +1 @@
++data
+$ create esc11.diff
+--- /dev/null
++++ SMKLOG:smkesc.txt
+@@ -0,0 +1 @@
++data
+$ create esc12.diff
+--- /dev/null
++++ smklog/smkesc.txt
+@@ -0,0 +1 @@
++data
+$ create esc13.diff
+--- /dev/null
++++ SMKFILE
+@@ -0,0 +1 @@
++data
+$ create esc14.diff
+--- /dev/null
++++ a/[-]smkesc.txt
+@@ -0,0 +1 @@
++data
+$ n = 9
+$esc_loop:
+$ strip = "-p0"
+$ if n .eq. 14 then strip = "-p1"
+$ define/user sys$output out.txt
+$ define/user sys$error nla0:
+$ patch "''strip'" "-t" "-i" esc'n'.diff
+$ sev = $severity
+$ if f$search("SMKLOG:smkesc.txt") .nes. ""
+$ then
+$   sev = 1
+$   delete/nolog SMKLOG:smkesc.txt;*
+$ endif
+$ name = "a name leading out of the directory is refused (" + f$string(n) + ")"
+$ gosub check_failure
+$ n = n + 1
+$ if n .le. 14 then goto esc_loop
+$!
+$! 15. the same kind of name on the command line is the user's choice
+$ create in15.txt
+old
+$ create c15.diff
+--- x
++++ x
+@@ -1 +1 @@
+-old
++new
+$ define/process/nolog SMKIN 'inner'
+$ define/user sys$output out.txt
+$ patch "SMKIN:in15.txt" c15.diff
+$ sev = $severity
+$ if sev .eq. 1
+$ then
+$   search/nooutput/exact in15.txt "new"
+$   sev = $severity
+$ endif
+$ name = "a VMS file name on the command line still works"
+$ gosub check_success
+$ deassign/process SMKIN
+$ deassign/process SMKLOG
+$ deassign/process SMKFILE
+$!
+$! 16.-17. a file without a type: the result must not get the temporary's type
+$ create Makefile.
+old
+$ create c16.diff
+--- Makefile
++++ Makefile
+@@ -1 +1 @@
+-old
++new
+$ define/user sys$output out.txt
+$ patch "-b" "-i" c16.diff
+$ sev = $severity
+$ if sev .eq. 1
+$ then
+$   if f$search("Makefile.") .eqs. "" then create Makefile.
+$   search/nooutput/exact Makefile. "new"
+$   sev = $severity
+$ endif
+$ name = "patches a file without a type (Makefile)"
+$ gosub check_success
+$ create c17.diff
+--- /dev/null
++++ README
+@@ -0,0 +1 @@
++data
+$ define/user sys$output out.txt
+$ patch "-p0" "-i" c17.diff
+$ sev = $severity
+$ if sev .eq. 1 .and. f$search("README.") .eqs. "" then sev = 2
+$ name = "creates a file without a type (README)"
+$ gosub check_success
+$!
 $ write sys$output "SMOKE: ''pass' passed, ''fail' failed"
 $ delete/nolog [.SRC]*.*;*
 $ set file/protection=o:rwed SRC.DIR

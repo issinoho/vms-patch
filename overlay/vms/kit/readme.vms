@@ -40,6 +40,16 @@ File names in the diff are Unix-style names relative to the current
 directory: src/main.c is [.SRC]MAIN.C.  Backups (-b) and rejects keep
 patch's Unix names, main.c.orig and main.c.rej, which need an ODS-5 disk.
 
+Names in a diff
+---------------
+patch refuses a name in a diff that could lead out of the current directory,
+with "Ignoring potentially dangerous file name": an absolute name, a name
+with "..", and on OpenVMS also a name whose first component is in VMS syntax
+([.sub]x.c, DEV:x) or is a logical name (src/main.c where SRC is a logical
+name).  Name the file on the command line to patch it anyway:
+
+    $ patch "[.sub]x.c" fix.diff
+
 Not available on VMS
 --------------------
 - ed-style diffs (diff -e): patch runs the Unix ed editor for them.

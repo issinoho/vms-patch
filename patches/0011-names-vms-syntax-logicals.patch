@@ -1,0 +1,36 @@
+Subject: src/pch.c: on OpenVMS, refuse names in VMS syntax or via logical names
+
+name_is_valid() keeps a diff inside the working directory by refusing
+absolute names and "..".  OpenVMS has other ways out: a device or directory
+in VMS syntax ("[-]x", "DEV:[DIR]x"), and a logical name as the first
+component ("LOGICAL:x", "LOGICAL/x", "LOGICAL").  Ask vms_name_is_safe()
+(vms/vms_name.c) too, after the exemption for the root directory, which is no
+protection on OpenVMS.  A file named on the command line is not affected.
+
+--- a/src/pch.c	2026-11-28 21:46:06.613354111 +0000
++++ b/src/pch.c	2026-11-28 21:46:06.650173753 +0000
+@@ -415,6 +415,10 @@
+   return str;
+ }
+ 
++#ifdef __VMS
++extern bool vms_name_is_safe (char const *); /* vms/vms_name.c */
++#endif
++
+ static bool
+ name_is_valid (char const *name)
+ {
+@@ -435,6 +439,13 @@
+   if (! is_valid && cwd_is_root (name))
+     is_valid = true;
+ 
++#ifdef __VMS
++  /* A name in OpenVMS syntax, or one that starts with a logical name, can
++     lead anywhere, from any directory.  */
++  if (is_valid && ! vms_name_is_safe (name))
++    is_valid = false;
++#endif
++
+   if (! is_valid)
+     {
+       say ("Ignoring potentially dangerous file name %s\n", quotearg (name));

@@ -18,6 +18,7 @@ ac_cv_c_inline=${ac_cv_c_inline=inline}
 ac_cv_c_restrict=${ac_cv_c_restrict=__restrict}
 ac_cv_c_undeclared_builtin_options=${ac_cv_c_undeclared_builtin_options='none needed'}
 ac_cv_c_vararrays=${ac_cv_c_vararrays=yes}
+ac_cv_func___fseterr=${ac_cv_func___fseterr=no}
 ac_cv_func___mktime_internal=${ac_cv_func___mktime_internal=no}
 ac_cv_func__set_invalid_parameter_handler=${ac_cv_func__set_invalid_parameter_handler=no}
 ac_cv_func_access=${ac_cv_func_access=yes}
@@ -69,7 +70,6 @@ ac_cv_func_mbsinit=${ac_cv_func_mbsinit=yes}
 ac_cv_func_mempcpy=${ac_cv_func_mempcpy=yes}
 ac_cv_func_memrchr=${ac_cv_func_memrchr=no}
 ac_cv_func_mkdirat=${ac_cv_func_mkdirat=no}
-ac_cv_func_mmap=${ac_cv_func_mmap=yes}
 ac_cv_func_mprotect=${ac_cv_func_mprotect=yes}
 ac_cv_func_openat=${ac_cv_func_openat=no}
 ac_cv_func_opendir=${ac_cv_func_opendir=yes}
@@ -101,6 +101,7 @@ ac_cv_func_unsetenv=${ac_cv_func_unsetenv=yes}
 ac_cv_func_utime=${ac_cv_func_utime=yes}
 ac_cv_func_utimens=${ac_cv_func_utimens=no}
 ac_cv_func_utimensat=${ac_cv_func_utimensat=no}
+ac_cv_func_vasprintf=${ac_cv_func_vasprintf=yes}
 ac_cv_have_decl___argv=${ac_cv_have_decl___argv=no}
 ac_cv_have_decl__putenv=${ac_cv_have_decl__putenv=no}
 ac_cv_have_decl_alarm=${ac_cv_have_decl_alarm=yes}
@@ -120,12 +121,14 @@ ac_cv_have_decl_getdtablesize=${ac_cv_have_decl_getdtablesize=yes}
 ac_cv_have_decl_getw=${ac_cv_have_decl_getw=yes}
 ac_cv_have_decl_localtime_r=${ac_cv_have_decl_localtime_r=yes}
 ac_cv_have_decl_mbrtoc32=${ac_cv_have_decl_mbrtoc32=no}
+ac_cv_have_decl_memeq=${ac_cv_have_decl_memeq=no}
 ac_cv_have_decl_memrchr=${ac_cv_have_decl_memrchr=no}
 ac_cv_have_decl_program_invocation_name=${ac_cv_have_decl_program_invocation_name=no}
 ac_cv_have_decl_program_invocation_short_name=${ac_cv_have_decl_program_invocation_short_name=no}
 ac_cv_have_decl_putw=${ac_cv_have_decl_putw=yes}
 ac_cv_have_decl_setenv=${ac_cv_have_decl_setenv=yes}
 ac_cv_have_decl_strdup=${ac_cv_have_decl_strdup=yes}
+ac_cv_have_decl_streq=${ac_cv_have_decl_streq=no}
 ac_cv_have_decl_strerror_r=${ac_cv_have_decl_strerror_r=yes}
 ac_cv_have_decl_timespec_get=${ac_cv_have_decl_timespec_get=no}
 ac_cv_have_decl_unsetenv=${ac_cv_have_decl_unsetenv=yes}
@@ -147,8 +150,10 @@ ac_cv_header_minix_config_h=${ac_cv_header_minix_config_h=no}
 ac_cv_header_pthread_h=${ac_cv_header_pthread_h=yes}
 ac_cv_header_search_h=${ac_cv_header_search_h=no}
 ac_cv_header_stat_broken=${ac_cv_header_stat_broken=no}
+ac_cv_header_stdbit_h=${ac_cv_header_stdbit_h=no}
 ac_cv_header_stdbool_h=${ac_cv_header_stdbool_h=yes}
 ac_cv_header_stdckdint_h=${ac_cv_header_stdckdint_h=no}
+ac_cv_header_stdcountof_h=${ac_cv_header_stdcountof_h=no}
 ac_cv_header_stdint_h=${ac_cv_header_stdint_h=yes}
 ac_cv_header_stdio_ext_h=${ac_cv_header_stdio_ext_h=no}
 ac_cv_header_stdio_h=${ac_cv_header_stdio_h=yes}
@@ -159,6 +164,7 @@ ac_cv_header_sys_bitypes_h=${ac_cv_header_sys_bitypes_h=yes}
 ac_cv_header_sys_inttypes_h=${ac_cv_header_sys_inttypes_h=yes}
 ac_cv_header_sys_mman_h=${ac_cv_header_sys_mman_h=yes}
 ac_cv_header_sys_param_h=${ac_cv_header_sys_param_h=yes}
+ac_cv_header_sys_process_h=${ac_cv_header_sys_process_h=no}
 ac_cv_header_sys_random_h=${ac_cv_header_sys_random_h=no}
 ac_cv_header_sys_socket_h=${ac_cv_header_sys_socket_h=yes}
 ac_cv_header_sys_stat_h=${ac_cv_header_sys_stat_h=yes}
@@ -220,15 +226,13 @@ gl_cv_bitsizeof_wint_t=${gl_cv_bitsizeof_wint_t=32}
 gl_cv_c___inline=${gl_cv_c___inline=yes}
 gl_cv_c_amsterdam_compiler=${gl_cv_c_amsterdam_compiler=no}
 gl_cv_c_bool=${gl_cv_c_bool=no}
+gl_cv_c_func_unreachable=${gl_cv_c_func_unreachable=no}
 gl_cv_c_multiarch=${gl_cv_c_multiarch=no}
 gl_cv_c_nullptr=${gl_cv_c_nullptr=no}
 gl_cv_cc_wallow=${gl_cv_cc_wallow=-Wno-error}
-gl_cv_clean_version_stddef=${gl_cv_clean_version_stddef=yes}
 gl_cv_compiler_check_decl_option=${gl_cv_compiler_check_decl_option=none}
 gl_cv_compiler_clang=${gl_cv_compiler_clang=no}
 gl_cv_compound_literals=${gl_cv_compound_literals=yes}
-gl_cv_cxx_has_char8_type=${gl_cv_cxx_has_char8_type=no}
-gl_cv_cxx_has_uchar_types=${gl_cv_cxx_has_uchar_types=no}
 gl_cv_decl_null_works=${gl_cv_decl_null_works=yes}
 gl_cv_decl_readlink_works=${gl_cv_decl_readlink_works=yes}
 gl_cv_double_slash_root=${gl_cv_double_slash_root='unknown, assuming no'}
@@ -236,7 +240,7 @@ gl_cv_func___fpending=${gl_cv_func___fpending=no}
 gl_cv_func_access_slash_works=${gl_cv_func_access_slash_works='guessing no'}
 gl_cv_func_c32rtomb=${gl_cv_func_c32rtomb=no}
 gl_cv_func_chmod_works=${gl_cv_func_chmod_works='guessing no'}
-gl_cv_func_chown_ctime_works=${gl_cv_func_chown_ctime_works='guessing no'}
+gl_cv_func_chown_ctime_works=${gl_cv_func_chown_ctime_works=yes}
 gl_cv_func_chown_follows_symlink=${gl_cv_func_chown_follows_symlink='guessing yes'}
 gl_cv_func_chown_slash_works=${gl_cv_func_chown_slash_works='guessing no'}
 gl_cv_func_dirfd_macro=${gl_cv_func_dirfd_macro=no}
@@ -262,9 +266,9 @@ gl_cv_func_mbrtoc32=${gl_cv_func_mbrtoc32=no}
 gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=${gl_cv_func_mbrtowc_C_locale_sans_EILSEQ='guessing no'}
 gl_cv_func_mbrtowc_empty_input=${gl_cv_func_mbrtowc_empty_input='guessing yes'}
 gl_cv_func_mbrtowc_incomplete_state=${gl_cv_func_mbrtowc_incomplete_state='guessing yes'}
+gl_cv_func_mbrtowc_invalid_UTF8=${gl_cv_func_mbrtowc_invalid_UTF8='guessing yes'}
 gl_cv_func_mbrtowc_nul_retval=${gl_cv_func_mbrtowc_nul_retval='guessing yes'}
 gl_cv_func_mbrtowc_null_arg1=${gl_cv_func_mbrtowc_null_arg1='guessing yes'}
-gl_cv_func_mbrtowc_null_arg2=${gl_cv_func_mbrtowc_null_arg2='guessing yes'}
 gl_cv_func_mbrtowc_retval=${gl_cv_func_mbrtowc_retval='guessing yes'}
 gl_cv_func_mbrtowc_sanitycheck=${gl_cv_func_mbrtowc_sanitycheck='guessing yes'}
 gl_cv_func_mbrtowc_stores_incomplete=${gl_cv_func_mbrtowc_stores_incomplete='guessing no'}
@@ -277,6 +281,7 @@ gl_cv_func_printf_attribute_flavor=${gl_cv_func_printf_attribute_flavor=system}
 gl_cv_func_readlink_trailing_slash=${gl_cv_func_readlink_trailing_slash='guessing no'}
 gl_cv_func_readlink_truncate=${gl_cv_func_readlink_truncate='guessing no'}
 gl_cv_func_realloc_0_nonnull=${gl_cv_func_realloc_0_nonnull='guessing no'}
+gl_cv_func_realloc_posix=${gl_cv_func_realloc_posix=yes}
 gl_cv_func_realloc_sanitize=${gl_cv_func_realloc_sanitize=no}
 gl_cv_func_realpath_works=${gl_cv_func_realpath_works='guessing no'}
 gl_cv_func_rename_dest_works=${gl_cv_func_rename_dest_works='guessing no'}
@@ -295,7 +300,6 @@ gl_cv_func_timespec_get=${gl_cv_func_timespec_get=no}
 gl_cv_func_ungetc_works=${gl_cv_func_ungetc_works='guessing no'}
 gl_cv_func_unlink_honors_slashes=${gl_cv_func_unlink_honors_slashes='guessing no'}
 gl_cv_func_unlink_parent_fails=${gl_cv_func_unlink_parent_fails='guessing yes'}
-gl_cv_func_unreachable=${gl_cv_func_unreachable=no}
 gl_cv_func_unsetenv_works=${gl_cv_func_unsetenv_works='guessing no'}
 gl_cv_func_utime_file_slash=${gl_cv_func_utime_file_slash='guessing no'}
 gl_cv_func_working_mktime=${gl_cv_func_working_mktime='guessing no'}
@@ -304,17 +308,15 @@ gl_cv_have___header_inline=${gl_cv_have___header_inline=no}
 gl_cv_have_include_next=${gl_cv_have_include_next=no}
 gl_cv_have_unlimited_file_name_length=${gl_cv_have_unlimited_file_name_length=no}
 gl_cv_have_weak=${gl_cv_have_weak=no}
-gl_cv_header_errno_h_EMULTIHOP=${gl_cv_header_errno_h_EMULTIHOP=no}
-gl_cv_header_errno_h_ENOLINK=${gl_cv_header_errno_h_ENOLINK=no}
-gl_cv_header_errno_h_EOVERFLOW=${gl_cv_header_errno_h_EOVERFLOW=yes}
 gl_cv_header_errno_h_complete=${gl_cv_header_errno_h_complete=no}
 gl_cv_header_limits_width=${gl_cv_header_limits_width=no}
 gl_cv_header_locale_h_needs_xlocale_h=${gl_cv_header_locale_h_needs_xlocale_h=no}
 gl_cv_header_locale_h_posix2001=${gl_cv_header_locale_h_posix2001=yes}
 gl_cv_header_locale_has_locale_t=${gl_cv_header_locale_has_locale_t=no}
+gl_cv_header_locale_has_windows_locale_t=${gl_cv_header_locale_has_windows_locale_t=no}
 gl_cv_header_sys_cdefs_h=${gl_cv_header_sys_cdefs_h=no}
 gl_cv_header_wchar_h_correct_inline=${gl_cv_header_wchar_h_correct_inline=yes}
-gl_cv_header_working_fcntl_h=${gl_cv_header_working_fcntl_h=cross-compiling}
+gl_cv_header_working_fcntl_h=${gl_cv_header_working_fcntl_h='guessing no'}
 gl_cv_header_working_stdint_h=${gl_cv_header_working_stdint_h=no}
 gl_cv_macro_MB_CUR_MAX_good=${gl_cv_macro_MB_CUR_MAX_good='guessing yes'}
 gl_cv_macro_O_CLOEXEC=${gl_cv_macro_O_CLOEXEC=yes}
@@ -331,6 +333,9 @@ gl_cv_next_inttypes_h=${gl_cv_next_inttypes_h=INTTYPES}
 gl_cv_next_limits_h=${gl_cv_next_limits_h=LIMITS}
 gl_cv_next_locale_h=${gl_cv_next_locale_h=LOCALE}
 gl_cv_next_signal_h=${gl_cv_next_signal_h=SIGNAL}
+gl_cv_next_stdbit_h=${gl_cv_next_stdbit_h='<stdbit.h>'}
+gl_cv_next_stdckdint_h=${gl_cv_next_stdckdint_h='<stdckdint.h>'}
+gl_cv_next_stdcountof_h=${gl_cv_next_stdcountof_h='<stdcountof.h>'}
 gl_cv_next_stddef_h=${gl_cv_next_stddef_h=STDDEF}
 gl_cv_next_stdint_h=${gl_cv_next_stdint_h=STDINT}
 gl_cv_next_stdio_h=${gl_cv_next_stdio_h=STDIO}
@@ -348,6 +353,7 @@ gl_cv_next_wchar_h=${gl_cv_next_wchar_h=WCHAR}
 gl_cv_next_wctype_h=${gl_cv_next_wctype_h=WCTYPE}
 gl_cv_nullptr_t_needs_stddef=${gl_cv_nullptr_t_needs_stddef=yes}
 gl_cv_off64_t=${gl_cv_off64_t=no}
+gl_cv_onwards_func___fseterr=${gl_cv_onwards_func___fseterr=no}
 gl_cv_onwards_func_error=${gl_cv_onwards_func_error=no}
 gl_cv_onwards_func_faccessat=${gl_cv_onwards_func_faccessat=no}
 gl_cv_onwards_func_futimens=${gl_cv_onwards_func_futimens=no}
@@ -355,6 +361,7 @@ gl_cv_onwards_func_futimes=${gl_cv_onwards_func_futimes=no}
 gl_cv_onwards_func_futimesat=${gl_cv_onwards_func_futimesat=no}
 gl_cv_onwards_func_getprogname=${gl_cv_onwards_func_getprogname=no}
 gl_cv_onwards_func_getrandom=${gl_cv_onwards_func_getrandom=no}
+gl_cv_onwards_func_lchmod=${gl_cv_onwards_func_lchmod=no}
 gl_cv_onwards_func_lutimes=${gl_cv_onwards_func_lutimes=no}
 gl_cv_onwards_func_mempcpy=${gl_cv_onwards_func_mempcpy=yes}
 gl_cv_onwards_func_readlinkat=${gl_cv_onwards_func_readlinkat=no}
@@ -372,6 +379,7 @@ gl_cv_rpl_alloca=${gl_cv_rpl_alloca=no}
 gl_cv_source_line_length_unlimited=${gl_cv_source_line_length_unlimited=yes}
 gl_cv_ssize_t=${gl_cv_ssize_t=yes}
 gl_cv_static_assert=${gl_cv_static_assert=no}
+gl_cv_stddef_idempotent=${gl_cv_stddef_idempotent='guessing yes'}
 gl_cv_struct_dirent_d_ino=${gl_cv_struct_dirent_d_ino='guessing no'}
 gl_cv_sys_dir_fd_member_name=${gl_cv_sys_dir_fd_member_name=no_such_member}
 gl_cv_sys_struct_lconv_ok=${gl_cv_sys_struct_lconv_ok=no}
